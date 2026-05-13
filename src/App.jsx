@@ -1,52 +1,24 @@
 import { useEffect, useState } from "react"
-import ListProductsComponent from "./components/ListProductsComponent";
 import { GiH2O } from "react-icons/gi";
-import SingleProductComponent from "./components/SingleProductComponent";
 import { ToastContainer, toast } from 'react-toastify';
+import TodoInmputComponenet from "./components/TodoInmputComponenet";
+import TodoListComponent from "./components/TodoListComponent";
 
 
 function App() {
- 
-  //state da smestimo podatke?
-
-  const [isLoading, setIsLoading] = useState(false);
-  const [allProduct, setAllProducts] =useState([]);
-
-  //kako i kad?
-
+//smjesti sve todos
+const [todoItems, setTodoItems] = useState([]);
 useEffect(()=>{
-  //kad se pokrene ja zelim podatke
-  
-  fetch('https://dummyjson.com/products')
-    .then(res => res.json())
-    .then((data) => {
-      setAllProducts(data.products);
-      setIsLoading(true);
-    });
-    
-
-    
-},[]);
-
-
-
+  console.log(todoItems);
+},[todoItems])
+ 
   return (
-    <>
-
-      <div>
-          <h1>radi</h1>
-          
-          <button>Change active</button>
-          <div className="flex flex-wrap justify-center items-center text-center gap-[20px]">
-              {isLoading ? allProduct.map((product) => {
-              return <ListProductsComponent key={product.id} product={product}/>
-              }) : <h2>Loading...</h2>} 
-          </div>
-          
-          <SingleProductComponent />
-          <ToastContainer />
-      </div>
-    </>
+    <div className="container mx-auto flex flex-col items-center justify-center">
+      <h1 className="text-[60px] text-green-600 font-extrabold my-[30px]">todo app</h1>
+      <TodoInmputComponenet todoItems={todoItems} setTodoItems={setTodoItems} />
+      <TodoListComponent todoItems ={todoItems} setTodoItems={setTodoItems} />
+      <ToastContainer todoItems ={todoItems}/>
+    </div>
   )
 }
 
